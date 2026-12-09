@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.snehal.eufy-drive-backup</string>
+	<key>ProgramArguments</key>
+	<array>
+		<!-- Check `which node` on your Mac: Apple Silicon Homebrew is /opt/homebrew/bin/node,
+		     Intel Homebrew is /usr/local/bin/node. Use the path `which node` prints. -->
+		<string>/opt/homebrew/bin/node</string>
+		<string>/Users/REPLACE_ME/eufy-drive-backup/eufy-drive-backup.js</string>
+		<string>--config</string>
+		<string>/Users/REPLACE_ME/eufy-drive-backup/config.json</string>
+	</array>
+	<!-- Daily at 03:00. The Mac MUST be awake and on home Wi-Fi at this time —
+	     launchd does not wake a sleeping Mac. If your Mac sleeps overnight, change
+	     Hour/Minute to a time it is on (e.g. 20:00). -->
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>3</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+	<!-- launchd's default PATH is /usr/bin:/bin:/usr/sbin:/sbin, which does NOT include
+	     Homebrew — without this, ffmpeg and rclone are not found at 03:00. -->
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/REPLACE_ME/eufy-drive-backup</string>
+	<key>StandardOutPath</key>
+	<string>/Users/REPLACE_ME/eufy-drive-backup/backup.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/REPLACE_ME/eufy-drive-backup/backup-error.log</string>
+	<key>RunAtLoad</key>
+	<false/>
+</dict>
+</plist>

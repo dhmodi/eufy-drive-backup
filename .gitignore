@@ -1,0 +1,18 @@
+# Secrets and private data — never commit these
+config.json
+.eufy-session/
+state.json
+.run.lock
+
+# Footage and run output
+clips/
+*.log
+library.log
+probes/*.log
+probes/*.json
+
+# Dependencies and old copies
+node_modules/
+*.bak
+*.disabled
+.DS_Store
